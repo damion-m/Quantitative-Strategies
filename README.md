@@ -145,7 +145,7 @@ rl_trading_agent.ipynb               03 · DQN stock-trading agent
 gbm_options_rl_agent.ipynb           04 · GBM pricing, volatility forecasts, options DQN agent
 risk_parity_backtest.ipynb           +  · inverse-volatility risk parity
 
-quantlib/                            all the Python code: the shared library, the revisions' research modules, and tests/
+quantlib/                            all the Python code: the shared library and its tests/
 data/                                the AAPL feature files written by time_series.ipynb and a frozen SPY snapshot
 docs/                                VERSIONS.md (the version history) and the GBM options agent's design notes
 ```
@@ -166,12 +166,6 @@ quantlib/portfolio.py      performance statistics, stats tables, risk parity and
 quantlib/options_rl.py     the options RL environment (OptionsEnv) and its reports
 quantlib/_common.py        shared constants (TRADING_DAYS)
 quantlib/func_lib.py       re-exports every name above, as the old single file did
-quantlib/sp500_panel.py    S&P 500 panel by index-join date, momentum features, sector ranks, rank IC (the revisions)
-quantlib/vol_eval.py       QLIKE, Diebold-Mariano, Mincer-Zarnowitz, forecast blends (the revisions)
-quantlib/ts_features.py    stationary features and predictive tests (the revisions)
-quantlib/range_forecast.py price as a range: volatility model, quantiles, interval scores (the revisions)
-quantlib/diagnostics.py    regression and GARCH diagnostics, cluster-robust and Newey-West standard errors (the revisions)
-quantlib/seeds.py          version 1's options agent trained from many random seeds (the revisions)
 quantlib/tests/            unit tests
 ```
 
@@ -184,13 +178,11 @@ A few classes hold the parts that carry state. They sit alongside the functions,
 
 `create_hist_prices` and `compute_returns` are the snake_case names of `createHistPrices` and `computingReturns`, which still work. The tests in `quantlib/tests/` check all of this: `python -m unittest discover -s quantlib/tests`.
 
-`quantlib/sp500_panel.py` (the revisions' S&P 500 panel tools, formerly a root-level `cross_section.py`) is separate from `quantlib/cross_section.py` (the original notebooks' helpers).
-
 ## Versions
 
 This repository holds version 1 of each project: the notebook as first published (git tag `v1`). I have revised several of the projects since, and nothing was overwritten. The results of those revisions are on each project's page on my site. The revision notebooks and the data only they use are not in this repository.
 
-The modules the revisions use remain in `quantlib/` (marked "the revisions" above). `quantlib/sp500_panel.py` reads S&P 500 files that are not here, so its loader needs your own copy of that data. The history of versions is in [docs/VERSIONS.md](docs/VERSIONS.md).
+The research modules the revisions use are not in this repository either: `quantlib/` here holds the modules the five notebooks need. The history of versions is in [docs/VERSIONS.md](docs/VERSIONS.md).
 
 *Results come from historical backtests and are shared for research and education only. They are not investment advice.*
 

@@ -18,6 +18,9 @@
 !/rl_trading_agent.ipynb
 !/gbm_options_rl_agent.ipynb
 !/volatility_forecasts_revisited.ipynb
+!/regression_diagnostics.ipynb
+!/volatility_garch_check.ipynb
+!/options_agent_seeds.ipynb
 !/risk_parity_backtest.ipynb
 
 # never tracked, wherever they appear

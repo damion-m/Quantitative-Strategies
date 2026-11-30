@@ -172,6 +172,8 @@ quantlib/sp500_panel.py    S&P 500 panel by index-join date, momentum features, 
 quantlib/vol_eval.py       QLIKE, Diebold-Mariano, Mincer-Zarnowitz, forecast blends (the revisions)
 quantlib/ts_features.py    stationary features and predictive tests (the revisions)
 quantlib/range_forecast.py price as a range: volatility model, quantiles, interval scores (the revisions)
+quantlib/diagnostics.py    regression and GARCH diagnostics, cluster-robust and Newey-West standard errors (the revisions)
+quantlib/seeds.py          version 1's options agent trained from many random seeds (the revisions)
 quantlib/tests/            unit tests
 ```
 
@@ -195,6 +197,9 @@ regression_models_revisited.ipynb        01 · version 2: index membership by da
 time_series_features_revisited.ipynb     02 · versions 2 and 3: do the features predict anything?
 price_range_forecast.ipynb               02 · version 4: a forecast of price as a range, sizing by forecast risk
 volatility_forecasts_revisited.ipynb     04 · version 2: the five volatility forecasts, tested formally
+regression_diagnostics.ipynb             01 · version 3: residual diagnostics, standard errors by day, intervals, out-of-sample R²
+options_agent_seeds.ipynb                04 · version 4: the options agent trained from thirty more random seeds
+volatility_garch_check.ipynb             04 · version 4: does GARCH(1,1) explain the volatility clustering?
 ```
 Their helper modules are in `quantlib/` and their data in `data/`.
 

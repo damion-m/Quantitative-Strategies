@@ -11,16 +11,9 @@
 
 # the published notebooks
 !/regression_models_comparison.ipynb
-!/regression_models_revisited.ipynb
 !/time_series.ipynb
-!/time_series_features_revisited.ipynb
-!/price_range_forecast.ipynb
 !/rl_trading_agent.ipynb
 !/gbm_options_rl_agent.ipynb
-!/volatility_forecasts_revisited.ipynb
-!/regression_diagnostics.ipynb
-!/volatility_garch_check.ipynb
-!/options_agent_seeds.ipynb
 !/risk_parity_backtest.ipynb
 
 # never tracked, wherever they appear

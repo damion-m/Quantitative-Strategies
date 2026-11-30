@@ -11,7 +11,7 @@ import plotly.io as pio
 # 1. Plotly dark theme
 # =============================================================================
 BG = '#0e1117'
-PALETTE = ['#4CC9F0', '#F72585', '#43AA8B', '#F9C74F', '#9D4EDD', '#F8961E', '#90BE6D']
+PALETTE = ['#4CC9F0', '#C8794A', '#43AA8B', '#F9C74F', '#9D4EDD', '#F8961E', '#90BE6D']   # second colour: copper (was magenta #F72585)
 UP, DOWN, NEUTRAL = '#43AA8B', '#F94144', '#8d99ae'
 
 RANGE_SELECTOR = dict(buttons=[

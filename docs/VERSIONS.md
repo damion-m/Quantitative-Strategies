@@ -25,7 +25,8 @@ to wording.
 | Shared library | 1 | 2026 | `func_lib.py` | |
 | | 2 | Nov 2026 | `quantlib/` | The library split into a `quantlib/` package of ten modules |
 | | 3 | Nov 2026 | `quantlib/` | All code in `quantlib/`, data in `data/` |
-| | 4 | 2026-11-30 | `quantlib/` | `diagnostics.py` and `seeds.py` added, with tests of the diagnostics against statsmodels |
+| | 4 | 2026-11-30 | not in this repository | `diagnostics.py` and `seeds.py` added, with tests of the diagnostics against statsmodels |
+| | 5 | 2026-11-30 | `quantlib/` | The public copy holds the modules the five notebooks need; the six research modules of the revisions are kept out of this repository |
 
-Helper modules added with the revisions, now in `quantlib/`: `sp500_panel.py` (first published as
-`cross_section.py`), `vol_eval.py`, `ts_features.py`, `range_forecast.py`, `diagnostics.py`, `seeds.py`.
+Research modules written for the revisions, not in this repository: `sp500_panel.py`, `vol_eval.py`,
+`ts_features.py`, `range_forecast.py`, `diagnostics.py`, `seeds.py`.

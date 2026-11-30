@@ -146,7 +146,7 @@ gbm_options_rl_agent.ipynb           04 · GBM pricing, volatility forecasts, op
 risk_parity_backtest.ipynb           +  · inverse-volatility risk parity
 
 quantlib/                            all the Python code: the shared library and its tests/
-data/                                the AAPL feature files written by time_series.ipynb and a frozen SPY snapshot
+data/                                the AAPL feature files written by time_series.ipynb
 docs/                                VERSIONS.md (the version history) and the GBM options agent's design notes
 ```
 

@@ -144,11 +144,9 @@ time_series.ipynb                    02 · AAPL feature engineering and charts
 rl_trading_agent.ipynb               03 · DQN stock-trading agent
 gbm_options_rl_agent.ipynb           04 · GBM pricing, volatility forecasts, options DQN agent
 risk_parity_backtest.ipynb           +  · inverse-volatility risk parity
-(the revised notebooks are listed under Versions below)
 
 quantlib/                            all the Python code: the shared library, the revisions' research modules, and tests/
-data/                                all the data: frozen snapshots, pass marks fixed before each test, result summaries,
-                                     and the AAPL feature files written by time_series.ipynb
+data/                                the AAPL feature files written by time_series.ipynb and a frozen SPY snapshot
 docs/                                VERSIONS.md (the version history) and the GBM options agent's design notes
 ```
 
@@ -190,20 +188,9 @@ A few classes hold the parts that carry state. They sit alongside the functions,
 
 ## Versions
 
-Projects are updated as my knowledge improves, and nothing is overwritten. Version 1 of every project is the notebook as first published (git tag `v1`); each later version is a new, dated notebook beside it. The full history is in [docs/VERSIONS.md](docs/VERSIONS.md).
+This repository holds version 1 of each project: the notebook as first published (git tag `v1`). I have revised several of the projects since, and nothing was overwritten. The results of those revisions are on each project's page on my site. The revision notebooks and the data only they use are not in this repository.
 
-```
-regression_models_revisited.ipynb        01 · version 2: index membership by date, costs, sector-relative test
-time_series_features_revisited.ipynb     02 · versions 2 and 3: do the features predict anything?
-price_range_forecast.ipynb               02 · version 4: a forecast of price as a range, sizing by forecast risk
-volatility_forecasts_revisited.ipynb     04 · version 2: the five volatility forecasts, tested formally
-regression_diagnostics.ipynb             01 · version 3: residual diagnostics, standard errors by day, intervals, out-of-sample R²
-options_agent_seeds.ipynb                04 · version 4: the options agent trained from thirty more random seeds
-volatility_garch_check.ipynb             04 · version 4: does GARCH(1,1) explain the volatility clustering?
-```
-Their helper modules are in `quantlib/` and their data in `data/`.
-
-The revised notebooks read frozen snapshots from `data/`, so they reproduce exactly. Stock-level data in them stops on 31 December 2021; later years are held back for a final test.
+The modules the revisions use remain in `quantlib/` (marked "the revisions" above). `quantlib/sp500_panel.py` reads S&P 500 files that are not here, so its loader needs your own copy of that data. The history of versions is in [docs/VERSIONS.md](docs/VERSIONS.md).
 
 *Results come from historical backtests and are shared for research and education only. They are not investment advice.*
 

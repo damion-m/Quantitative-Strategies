@@ -30,6 +30,7 @@ Every notebook draws on `func_lib` (in the `quantlib/` package), a shared librar
 - **Live trading desk.** The trained DQN agent runs in your browser at [damionm.io/desk](https://damionm.io/desk). You can replay each options episode, compare episodes side by side, and see every trade.
 - **Refreshed options results.** The GBM options agent was retrained, and the results below reflect the latest clean run, including per-episode results and updated benchmarks.
 - **Refreshed charts.** Every project chart has been redrawn in a consistent graphite theme.
+- **A light chart theme.** `func_lib.light(fig)` returns a light copy of any chart: paper background, ink text and deeper line colours, with the data unchanged. Charts still draw in the dark theme by default.
 - **A `GBM` class.** `func_lib` now has a small `GBM` class that fits μ and σ, gives a forecast range, simulates paths and values options, built on the same tested pricing functions.
 - **Clearer names.** In the options notebook, `rf` is always the risk-free rate, `log_ret` the log returns and `features` the daily feature table.
 - **Simpler repository.** The HTML slide decks have been retired in favour of the website, and the regression work is consolidated into a single notebook.

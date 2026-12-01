@@ -6,7 +6,7 @@ notebooks use ``from quantlib import func_lib`` and every ``func_lib.name(...)``
 
 Modules
     _common        constants shared across modules (TRADING_DAYS)
-    theme          Plotly dark theme (applied on import) and small chart helpers
+    theme          Plotly dark theme (applied on import), its light partner (light(fig)) and small chart helpers
     cross_section  cross-sectional data and backtest helpers
     timeseries     time-series features and charts
     clustering     clustering helpers

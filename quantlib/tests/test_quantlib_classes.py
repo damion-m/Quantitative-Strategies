@@ -546,5 +546,67 @@ class TestTidyUps(unittest.TestCase):
         self.assertLess(len(func_lib.calculate_rsi(close.diff())), len(close))
 
 
+class TestLightTheme(unittest.TestCase):
+    """The light theme: every dark-theme colour has one light partner, and light(fig) changes colours only."""
+
+    @staticmethod
+    def _contrast(a, b):
+        def lum(h):
+            c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+            c = [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+            return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+        hi, lo = sorted([lum(a), lum(b)], reverse=True)
+        return (hi + 0.05) / (lo + 0.05)
+
+    def test_background_becomes_paper_and_text_becomes_ink(self):
+        self.assertGreater(self._contrast(func_lib.BG_LIGHT, '#000000'), 18)        # close to white
+        self.assertGreater(self._contrast(func_lib.light_color('#ffffff'), func_lib.BG_LIGHT), 12)
+        self.assertGreater(self._contrast(func_lib.light_color('#e6e6e6'), func_lib.BG_LIGHT), 10)
+
+    def test_every_palette_colour_reads_on_paper(self):
+        for c in func_lib.PALETTE_LIGHT + [func_lib.UP_LIGHT, func_lib.DOWN_LIGHT, func_lib.NEUTRAL_LIGHT]:
+            self.assertGreaterEqual(self._contrast(c, func_lib.BG_LIGHT), 3.0, c)
+        self.assertEqual(len(set(func_lib.PALETTE_LIGHT)), len(func_lib.PALETTE))
+
+    def test_known_values(self):
+        self.assertEqual(func_lib.BG_LIGHT, '#F7F6F6')
+        self.assertEqual(func_lib.PALETTE_LIGHT, ['#13809D', '#B76A3B', '#269375', '#886707', '#AA5CEC', '#A96201', '#5A8536'])
+
+    def test_colour_formats(self):
+        self.assertEqual(func_lib.light_color('#fff'), func_lib.light_color('#ffffff'))
+        self.assertEqual(func_lib.light_color('white'), func_lib.light_color('#ffffff'))
+        self.assertTrue(func_lib.light_color('rgba(255,255,255,0.07)').endswith(',0.07)'))     # alpha kept
+        self.assertEqual(func_lib.light_color('rgb(76, 201, 240)'), 'rgb(19,128,157)')
+        for other in (3, None, 'x unified', 'not-a-colour'):
+            self.assertEqual(func_lib.light_color(other), other)
+
+    def test_light_changes_colours_only(self):
+        fig = go.Figure()
+        fig.add_scatter(x=[1, 2, 3], y=[4.0, 5.5, 2.0], name='white', line=dict(color=func_lib.PALETTE[0], width=2),
+                        fill='tozeroy', fillcolor=func_lib._rgba(func_lib.PALETTE[0], 0.12))
+        fig.add_bar(x=[1, 2, 3], y=[1, -1, 2], marker_color=[func_lib.UP, func_lib.DOWN, func_lib.UP])
+        fig.update_layout(title='A title with #123456 in it')
+        before = fig.to_json()
+        out = func_lib.light(fig)
+        self.assertEqual(fig.to_json(), before)                                   # the original is untouched
+        self.assertEqual(list(out.data[0].y), [4.0, 5.5, 2.0])                    # data unchanged
+        self.assertEqual(out.data[0].name, 'white')                               # a name is not a colour
+        self.assertEqual(out.layout.title.text, 'A title with #123456 in it')
+        self.assertEqual(out.data[0].line.color, func_lib.PALETTE_LIGHT[0])
+        self.assertEqual(out.data[0].line.width, 2)
+        self.assertTrue(out.data[0].fillcolor.endswith(',0.12)'))
+        self.assertEqual(list(out.data[1].marker.color), [func_lib.UP_LIGHT, func_lib.DOWN_LIGHT, func_lib.UP_LIGHT])
+        self.assertEqual(out.layout.template.layout.paper_bgcolor, func_lib.BG_LIGHT)
+        self.assertEqual(fig.layout.template.layout.paper_bgcolor, func_lib.BG)   # the default theme is still dark
+
+    def test_light_on_a_library_chart(self):
+        idx = pd.date_range('2024-01-01', periods=40, freq='B')
+        df = pd.DataFrame({'A': np.linspace(1, 1.4, 40), 'B': np.linspace(1, 0.9, 40)}, index=idx)
+        fig = go.Figure([go.Scatter(x=df.index, y=df[c], name=c) for c in df])
+        out = func_lib.light(fig)
+        self.assertEqual(len(out.data), 2)
+        self.assertEqual(list(out.layout.template.layout.colorway), func_lib.PALETTE_LIGHT)
+
+
 if __name__ == '__main__':
     unittest.main()

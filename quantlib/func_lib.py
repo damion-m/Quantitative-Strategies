@@ -54,6 +54,7 @@ from quantlib._common import (  # noqa: F401
 from quantlib.theme import (  # noqa: F401
     BG, PALETTE, UP, DOWN, NEUTRAL, RANGE_SELECTOR, THEME_MARGIN, set_plotly_theme, subtitled,
     has_subtitle, _rgba,
+    BG_LIGHT, PALETTE_LIGHT, UP_LIGHT, DOWN_LIGHT, NEUTRAL_LIGHT, light, light_color,
 )
 from quantlib.cross_section import (  # noqa: F401
     createHistPrices, computingReturns, _perf_summary, plot_cumulative_returns,

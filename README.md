@@ -109,7 +109,7 @@ Extends the agent to options on SPY, using VIX as the implied-volatility proxy:
 
 Inverse-volatility weights across S&P 500 e-mini, gold and 10-year Treasury note futures (2015–2025), compared with an equal-weight portfolio. Weights use only the previous day's data, and the rebalance frequency and trading costs are configurable.
 
-- Risk parity grew $1 to about $1.61, against about $2.36 for equal weight, since it leaned toward lower-volatility bonds during a strong decade for stocks.
+- Risk parity grew $1 to about $1.61, against about $2.35 for equal weight, since it leaned toward lower-volatility bonds during a strong decade for stocks.
 - Both portfolios drew down about 16% in 2022, when bonds fell alongside stocks.
 
 ---

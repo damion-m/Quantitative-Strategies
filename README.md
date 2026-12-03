@@ -121,7 +121,7 @@ I'm currently building a walk-forward research environment for detecting market 
 
 - Daily direction is close to unpredictable from simple momentum features, so time in the market drove most of the regression results.
 - The environment matters as much as the network. Position-aware states, the right reward and paced exploration were what made the agents trade sensibly.
-- The best checkpoint was not always the final one, so a separate validation period should guide model selection.
+- On the test days the final model was not the best of its five saved checkpoints (replayed, episode 3 made $287 against its $268), but that can be known only after the test; a separate validation period should guide model selection.
 - Option sellers collect a real variance risk premium, but margin and crash controls decide whether a strategy survives.
 
 ## Getting started

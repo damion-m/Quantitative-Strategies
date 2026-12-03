@@ -64,12 +64,11 @@ A deep Q-network trades AAPL with three actions: hold, buy one share (up to five
 
   | Policy | Test P&L | Max drawdown |
   |---|---|---|
-  | Episode 2 model (best checkpoint) | $301 | — |
-  | Final model | $130 net, $162 gross (170 trades) | $64 (smallest) |
+  | Final model (episode 5) | $268 net, $277 gross (51 trades) | $170 |
   | Buy-and-hold | $308 | $163 |
-  | Random | $241 | $119 |
+  | Random (one draw) | $241 | $119 |
 
-  The final model took the least risk but earned less than both benchmarks. The episode 2 checkpoint mostly held its position and nearly matched buy-and-hold, a useful reminder that the best model is not always the last one trained.
+  The final model held shares on 99% of days, as buy-and-hold did, but finished $40 behind it with a slightly larger drawdown. It beat the one random draw, which held fewer shares.
 - **Includes:** a reusable backtest function, a full trade log and post-trade analytics.
 
 ## 04 · GBM options RL agent
@@ -109,7 +108,7 @@ Extends the agent to options on SPY, using VIX as the implied-volatility proxy:
 
 Inverse-volatility weights across S&P 500 e-mini, gold and 10-year Treasury note futures (2015–2025), compared with an equal-weight portfolio. Weights use only the previous day's data, and the rebalance frequency and trading costs are configurable.
 
-- Risk parity grew $1 to about $1.61, against about $2.36 for equal weight, since it leaned toward lower-volatility bonds during a strong decade for stocks.
+- Risk parity grew $1 to about $1.61, against about $2.35 for equal weight, since it leaned toward lower-volatility bonds during a strong decade for stocks.
 - Both portfolios drew down about 16% in 2022, when bonds fell alongside stocks.
 
 ---

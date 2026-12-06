@@ -6,10 +6,6 @@ Welcome, and thank you for stopping by. This repository holds the research behin
 
 You can explore all of the results, with interactive charts and a live trading desk, at **[damionm.io](https://damionm.io)**.
 
-## About me
-
-I'm Damion Marshall, a Columbia University graduate (BA, Mathematics–Statistics) seeking quantitative trading and research roles. I enjoy building strategies end to end: sourcing the data, designing a fair test, and being honest about what the results do and don't show. If you'd like to talk about any of this work, I'd be glad to hear from you at [contact@damionm.io](mailto:contact@damionm.io).
-
 ## How the projects fit together
 
 Each project asks a harder question than the last, building on what came before:
